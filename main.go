@@ -2,8 +2,9 @@ package main
 
 import (
 	"fmt"
-	"golang.org/x/crypto/ssh"
 	"os"
+
+	"golang.org/x/crypto/ssh"
 )
 
 func main() {

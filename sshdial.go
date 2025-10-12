@@ -2,9 +2,10 @@ package main
 
 import (
 	"fmt"
-	"golang.org/x/crypto/ssh"
 	"net"
 	"strconv"
+
+	"golang.org/x/crypto/ssh"
 )
 
 func sshDial(targetServer *Server, targetConfig *ssh.ClientConfig, jumpServer *Server, jumpConfig *ssh.ClientConfig) (targetClient *ssh.Client, jumpClient *ssh.Client, err error) {

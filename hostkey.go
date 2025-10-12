@@ -5,11 +5,12 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"golang.org/x/crypto/ssh"
 	"io"
 	"net"
 	"os"
 	"strings"
+
+	"golang.org/x/crypto/ssh"
 )
 
 func prepareHostKeyHandler(knownHostsFilePath string) func(string, net.Addr, ssh.PublicKey) error {
