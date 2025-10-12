@@ -128,6 +128,11 @@ func main() {
 
 	// Start remote shell
 	if err = session.Shell(); err != nil {
-		LogPanic(fmt.Errorf("shell exit: %w", err))
+		LogPanic(fmt.Errorf("failed to start shell: %w", err))
+	}
+
+	// Wait till end
+	if err = session.Wait(); err != nil {
+		LogPanic(fmt.Errorf("failed to wait: %w", err))
 	}
 }
