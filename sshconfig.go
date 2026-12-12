@@ -23,12 +23,15 @@ func sshConfig(server *Server, keyAuth ssh.AuthMethod, knownHostsFilePath *strin
 		Auth:    authMethods,
 		Timeout: DefaultTimeout,
 		HostKeyAlgorithms: []string{
-			// PQC
+			// Mixed PQC & ECC
+			ssh.KeyAlgoMLDSA44Ed25519,
+
+			// Pure PQC
 			ssh.KeyAlgoMLDSA87,
 			ssh.KeyAlgoMLDSA65,
 			ssh.KeyAlgoMLDSA44,
 
-			// Most secure one (used to be)
+			// The old king
 			ssh.KeyAlgoED25519,
 
 			// Relatively secure ones
